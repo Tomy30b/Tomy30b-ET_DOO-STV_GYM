@@ -1,6 +1,6 @@
 package com.stvgym.model;
 
-public class Plan {
+public abstract class Plan {
     protected  int id;
     protected  String nombre;
     protected  String rut;
@@ -26,5 +26,56 @@ public class Plan {
         this.meses = meses;
 
     }
+    public int getId(){
+
+        return this.id;
+    }
+    public void setId(int id){
+
+        this.id = id;
+    }
+    public String getNombre(){
+
+        return this.nombre;
+    }
+    public void setNombre(String nombre){
+
+        this.nombre = nombre;
+
+
+    }
+    public String getRut(){
+
+        return this.rut;
+    }
+    public void setRut(String rut){
+
+        this.rut = rut;
+    }
+    public int getPrecio(){
+
+        return this.precio;
+    }
+    public void setPrecio(int precio){
+
+        this.precio = precio;
+    }
+    public String getEstado(){
+
+        return this.estado;
+    }
+    public void setEstado(String estado){
+        this.estado =  estado;
+    }
+    public int getMeses(){
+        return this.meses;
+    }
+    public void setMeses(int meses){
+
+        this.meses = meses;
+    }
+    public abstract int calcularCostofinal();
+
+
 
 }
