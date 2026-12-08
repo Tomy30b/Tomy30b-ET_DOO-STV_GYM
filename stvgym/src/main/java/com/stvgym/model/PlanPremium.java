@@ -35,6 +35,11 @@ public  class PlanPremium extends Plan{
 
         return "PREMIUM";
     }
+    @Override
+    public int calcularCostofinal() {
+        
+        return meses*precio + (hayEntrenador ? 40000 : 0) + (accesoCancha ? 15000 : 0);
+    }
     
     
     
