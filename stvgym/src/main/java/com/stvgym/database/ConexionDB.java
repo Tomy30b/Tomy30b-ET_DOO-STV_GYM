@@ -18,6 +18,17 @@ public class ConexionDB {
 
     }
 
+    public static void main(String[] args) {
+        try (Connection conn = obtenerConexion()) {
+
+            System.out.println("ACCESO EXITOSO A LA BASE DE DATOS DE ORACLE");
+
+            
+        } catch (SQLException e) {
+            System.out.println("Error al conectar" + e.getMessage());
+        }
+    }
+
    
  }
 
