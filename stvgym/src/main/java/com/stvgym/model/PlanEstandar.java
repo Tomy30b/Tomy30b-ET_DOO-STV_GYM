@@ -1,6 +1,6 @@
 package com.stvgym.model;
 
-public class PlanEstandar extends Plan implements BoletaGym {
+public class PlanEstandar extends Plan  {
 
     private boolean accesoZumba;
     private boolean accesoTinaja;
@@ -45,8 +45,15 @@ public class PlanEstandar extends Plan implements BoletaGym {
         return meses* precio + (accesoZumba ? 20000 : 0) + (accesoTinaja ? 15000 : 0);
     }
     @Override
-    public void BoletaDelGym(String nombre, int precio, int meses) {
-        System.out.println("Nombre: " + nombre +"| Precio: " + precio + "| Meses pagados: " + meses );
+    public String BoletaDelGym() {
+        
+        return super.BoletaDelGym() + "Zumba: "+ this.accesoZumba + "| Tinaja: " + this.accesoTinaja;
         
     }
+    
+
+
+        
+        
+    
 }

@@ -1,6 +1,6 @@
 package com.stvgym.model;
 
-public abstract class Plan {
+public abstract class Plan implements BoletaGym {
     protected  int id;
     protected  String nombre;
     protected  String rut;
@@ -75,6 +75,12 @@ public abstract class Plan {
         this.meses = meses;
     }
     public abstract int calcularCostofinal();
+
+    @Override
+    public String BoletaDelGym() {
+        return "Nombre: " + this.nombre + "Precio: " + precio + "Meses pagados: " + meses;
+    }
+
 
 
 

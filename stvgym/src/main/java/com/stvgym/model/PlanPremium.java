@@ -40,6 +40,11 @@ public  class PlanPremium extends Plan{
         
         return meses*precio + (hayEntrenador ? 40000 : 0) + (accesoCancha ? 15000 : 0);
     }
+    @Override
+    public String BoletaDelGym() {
+        
+        return super.BoletaDelGym() + "Entrenador: " + this.hayEntrenador + "| Cancha " + this.accesoCancha ;
+    }
     
     
     
