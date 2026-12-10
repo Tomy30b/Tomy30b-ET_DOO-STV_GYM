@@ -2,28 +2,25 @@ package com.stvgym.model;
 
 public abstract class Plan implements BoletaGym {
     protected  int id;
-    protected  String nombre;
-    protected  String rut;
     protected  int precio;
     protected String estado;
     protected int meses;
+    protected String codigo;
 
 
-    public Plan(int id,String nombre,String rut,int precio,String estado,int meses){
+    public Plan(int id,int precio,String estado,int meses,String codigo){
 
         this.id = id;
-        this.nombre = nombre;
-        this.rut = rut;
         this.precio = precio;
         this.estado = estado;
         this.meses = meses;
+        this.codigo = codigo;
     }
-    public Plan(String nombre,String rut,int precio,String estado,int meses){
-        this.nombre = nombre;
-        this.rut = nombre;
+    public Plan(int precio,String estado,int meses,String codigo){
         this.precio = precio;
         this.estado = estado;
         this.meses = meses;
+        this.codigo =  codigo;
 
     }
     public int getId(){
@@ -34,24 +31,17 @@ public abstract class Plan implements BoletaGym {
 
         this.id = id;
     }
-    public String getNombre(){
+    public String getCodigo(){
 
-        return this.nombre;
+        return this.codigo;
     }
-    public void setNombre(String nombre){
+    public void setCodigo(String Codigo){
 
-        this.nombre = nombre;
+        this.codigo = Codigo;
 
 
     }
-    public String getRut(){
-
-        return this.rut;
-    }
-    public void setRut(String rut){
-
-        this.rut = rut;
-    }
+    
     public int getPrecio(){
 
         return this.precio;
@@ -78,7 +68,7 @@ public abstract class Plan implements BoletaGym {
 
     @Override
     public String BoletaDelGym() {
-        return "Nombre: " + this.nombre + "Precio: " + precio + "Meses pagados: " + meses;
+        return "Codigo: " + codigo +  "Precio: " + precio + "Meses pagados: " + meses;
     }
 
 
