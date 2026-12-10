@@ -15,7 +15,6 @@ public class DaoDB implements PlanDao {
         try(Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);
             ResultSet rs = ps.executeQuery()){
-
                 while(rs.next()){
                     int id = rs.getInt("ID");
                     String tipo = rs.getString("TIPO");
@@ -36,5 +35,34 @@ public class DaoDB implements PlanDao {
             } catch (Exception e) {System.out.println("Error al listar los planes" + e.getMessage());}
             return lista;
     }
+
+    @Override 
+    void agregar(Plan plan){
+        String sql = "INSERT INTO PLANES (TIPO,PRECIO,ESTADO,ID_CLIENTE,CODIGO) VALUES (?,?,?,?,?)";
+        try(Connection conn = ConexionDB.obtenerConexion();
+            PreparedStatement ps = conn.prepareStatement(sql);){
+                ps.setString(1, plan.getTipo());
+                ps.setString(2, plan.getPrecio());
+                ps.setString(3, plan.getEstado());
+                ps.setString(4, plan.getIdCliente());
+                ps.setString(5, plan.getCodigo());
+                if (plan instanceof PlanEstandar estandar){
+                    ps.setString(5, estandar.getAccesoTinaja() ? "S" : "N");
+                    ps.setString(6, estandar.getAccesoZumba() ? "S" : "N");
+                    ps.setNull(7, java.sql.Types.INTEGER);
+                    ps.setNull(8, java.sql.Types.INTEGER);
+                }
+                else if (plan instanceof PlanPremium premium){
+                    ps.setString(7, premium.getHayEntrenador() ? "S" : "N");
+                    ps.setString(8, premium.getAccesoCancha() ? "S" : "N");
+                    ps.setNull(5, java.sql.Types.INTEGER);
+                    ps.setNull(6, java.sql.Types.INTEGER);
+                }
+                ps.setInt(9, plan.getId());
+                ps.executeUpdate();
+            } catch (Exception e) {System.out.println("Error al guardar el plan" + e.getMessage());}
+    }
+
+    
     
 }
