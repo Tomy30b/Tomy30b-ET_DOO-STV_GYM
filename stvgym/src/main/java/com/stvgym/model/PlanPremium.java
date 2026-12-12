@@ -5,14 +5,14 @@ public  class PlanPremium extends Plan{
     private boolean accesoCancha;
 
 
-    public PlanPremium(int id,int precio,String estado,int meses,String codigo,boolean hayEntrenador,boolean accesoCancha){
+    public PlanPremium(int id,int precio,String estado,int idCliente,String codigo,boolean hayEntrenador,boolean accesoCancha){
 
-        super(id, precio, estado, meses,codigo);
+        super(id, precio, estado, idCliente,codigo);
         this.hayEntrenador = hayEntrenador;
         this.accesoCancha = accesoCancha;
     }
-    public PlanPremium(int precio,String estado,int meses,String codigo,boolean hayEntrenador,boolean accesoCancha){
-        super( precio, estado, meses,codigo);
+    public PlanPremium(int precio,String estado,int idCliente,String codigo,boolean hayEntrenador,boolean accesoCancha){
+        super( precio, estado, idCliente,codigo);
         this.hayEntrenador = hayEntrenador;
         this.accesoCancha = accesoCancha;
     }

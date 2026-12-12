@@ -4,22 +4,23 @@ public abstract class Plan implements BoletaGym {
     protected  int id;
     protected  int precio;
     protected String estado;
+    protected int idCliente;
     protected int meses;
     protected String codigo;
 
 
-    public Plan(int id,int precio,String estado,int meses,String codigo){
+    public Plan(int id,int precio,String estado,int idCliente,String codigo){
 
         this.id = id;
         this.precio = precio;
         this.estado = estado;
-        this.meses = meses;
+        this.idCliente = idCliente;
         this.codigo = codigo;
     }
-    public Plan(int precio,String estado,int meses,String codigo){
+    public Plan(int precio,String estado,int idCliente,String codigo){
         this.precio = precio;
         this.estado = estado;
-        this.meses = meses;
+        this.idCliente = idCliente;
         this.codigo =  codigo;
 
     }
@@ -63,6 +64,14 @@ public abstract class Plan implements BoletaGym {
     public void setMeses(int meses){
 
         this.meses = meses;
+    }
+    public int getIdCliente(){
+
+        return this.idCliente;
+    }
+    public void setidCliente(int idCliente){
+
+        this.idCliente = idCliente;
     }
     public abstract int calcularCostofinal();
 
