@@ -99,5 +99,4 @@ public class DaoDB implements PlanDao {
                 ps.executeUpdate();
             } catch (Exception e) {System.out.println("Error al eliminar el plan" + e.getMessage());}
     }
-    
 }
