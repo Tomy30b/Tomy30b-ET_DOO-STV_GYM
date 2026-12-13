@@ -12,11 +12,14 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
+<<<<<<< HEAD
 import javafx.scene.layout.Priority;
+=======
+>>>>>>> 2add8e71aa7e0d18e8e98a68a6ba0fea4cb10cf0
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
 
-public class PlanView {
+
+public class PlanView extends HBox {
     
 
     private TableView<Plan> tablaPlanes;
