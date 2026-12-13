@@ -2,6 +2,8 @@ package com.stvgym.View;
 
 
 
+import java.sql.SQLException;
+
 import com.stvgym.controller.planController;
 import com.stvgym.model.Cliente;
 import com.stvgym.model.Plan;
@@ -404,6 +406,17 @@ private TextField txtCorreo;
 
     }
     private void cargarDatosEnTablas(){
+
+        try {
+
+            tablaPlanes.setItems(FXCollections.observableArrayList(controller.listarPlanes()));
+            tablaCliente.setItems(FXCollections.observableArrayList(controller.listarClientes()));
+
+            
+        } catch (SQLException e) {
+            lblEstado.setText("Error al cargar los datos de las tablas" + e.getMessage());
+        
+        }
         
 
 
