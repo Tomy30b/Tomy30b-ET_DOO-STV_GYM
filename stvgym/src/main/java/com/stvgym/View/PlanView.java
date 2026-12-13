@@ -5,10 +5,14 @@ import java.lang.classfile.Label;
 import com.stvgym.model.Cliente;
 import com.stvgym.model.Plan;
 
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
@@ -48,7 +52,30 @@ public class PlanView {
 
 
     }
+    public Scene crearEscena(){
+
+        VBox panelFormulario = crearPanelFormulario();
+
+        VBox panelTablas = crearPanelTablas();
+
+        HBox.setHgrow(panelTablas, Priority.ALWAYS);
+        
+        HBox raiz = new HBox(20,panelFormulario,panelTablas);
+        raiz.setPadding(new Insets(20));
+
+        cargarDatosEnTabla();
+
+        return new Scene(raiz,1120,650);
+
+    }
+
+
     
+
+
+    
+    
+
 
     
 }
