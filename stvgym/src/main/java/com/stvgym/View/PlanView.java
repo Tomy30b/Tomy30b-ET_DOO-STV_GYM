@@ -66,11 +66,69 @@ public class PlanView extends HBox {
         HBox raiz = new HBox(20,panelFormulario,panelTablas);
         raiz.setPadding(new Insets(20));
 
+<<<<<<< HEAD
         cargarDatosEnTabla();
+=======
+        cargarDatosEnTablas();
+>>>>>>> dc1ef5a6f0875802e755de6fe2e843571ab13531
 
         return new Scene(raiz,1120,650);
 
     }
+    private VBox crearPanelFormulario(){
+
+
+    }
+
+    private VBox crearPanelTablas(){
+
+
+    }
+
+    private void seleccionarClienteEnTabla(){
+
+
+    }
+    private void actualizarVisibilidadTipo(){
+
+
+    }
+    private void accionGuardar(){
+
+
+    }
+    private void accionActualizar(){
+
+
+    }
+    private void accionEliminar(){
+
+
+    }
+    private void accionMostrarBoleta(){
+
+
+    }
+    private void construirClienteDesdeFormulario(){
+
+
+    }
+    private void construirPlanDesdeFormulario(){
+
+
+    }
+    private void cargarDatosEnTablas(){
+
+
+    }
+    private void limpiarFormulario(){
+
+
+    }
+
+
+
+
 
 
     
