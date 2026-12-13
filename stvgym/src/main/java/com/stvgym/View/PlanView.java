@@ -1,0 +1,54 @@
+package com.stvgym.View;
+
+import java.lang.classfile.Label;
+
+import com.stvgym.model.Cliente;
+import com.stvgym.model.Plan;
+
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
+
+public class PlanView {
+    
+
+    private TableView<Plan> tablaPlanes;
+    private TableView<Cliente> tablaCliente;
+
+
+
+    private ComboBox<String> cmbTipo;
+    private TextField txtPrecio;
+    private TextField txtCodigo;
+    private TextField txtMeses;
+    private ComboBox<String> cmbEstado;
+
+    private TextField txtRutCliente;
+    private TextField txtNombreCliente;
+    private TextField txtCorreoCliente;
+    private TextField txtTelefonoCliente;
+
+    private VBox panelEstandar;
+    private CheckBox chkAccesoZumba;
+    private CheckBox chkAccesoTinaja;
+
+    private VBox panelPremium;
+    private CheckBox chkHayEntrenador;
+    private CheckBox chkAccesoChancha;
+
+    private Label lblEstado;
+
+    private int idPlanSeleccionado = -1;
+    private int idClienteSeleccionado = -1;
+
+    public PlanView(){
+
+
+    }
+    
+
+    
+}
