@@ -45,9 +45,9 @@ public  class PlanPremium extends Plan{
     public String BoletaDelGym() {
         
         return super.BoletaDelGym() + 
-        "Entrenador: " + (this.hayEntrenador ? "Si (+$40000)" : "No") +
-         "| Cancha " + (this.accesoCancha ? "Si (+$15000)" : "No")+
-        "TOTAL A PAGAR: " + calcularCostofinal() ;
+        "Entrenador: " + (this.hayEntrenador ? "Si (+$40000)" : "No") + "/n"
+        + "| Cancha " + (this.accesoCancha ? "Si (+$15000)" : "No")+ "/n"
+        +"TOTAL A PAGAR: " + calcularCostofinal() ;
     }
     
     

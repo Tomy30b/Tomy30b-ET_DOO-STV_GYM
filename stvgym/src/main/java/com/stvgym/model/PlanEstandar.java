@@ -49,9 +49,9 @@ public class PlanEstandar extends Plan  {
     public String BoletaDelGym() {
         
         return super.BoletaDelGym() + 
-        "Zumba: "+ (this.accesoZumba ? "Si (+$20000)" : "No" ) +
-         "| Tinaja: " + (this.accesoTinaja ? "Si (+$15000)" : "No")+
-        "TOTAL A PAGAR: " + calcularCostofinal();
+        "Zumba: "+ (this.accesoZumba ? "Si (+$20000)" : "No" ) + "/n"
+         +"| Tinaja: " + (this.accesoTinaja ? "Si (+$15000)" : "No")+ "/n"
+        +"TOTAL A PAGAR: " + calcularCostofinal();
         
     }
     
