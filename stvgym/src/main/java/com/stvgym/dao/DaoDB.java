@@ -6,6 +6,8 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 
 import com.stvgym.database.ConexionDB;
+import com.stvgym.model.Plan;
+import com.stvgym.model.PlanEstandar;
 
 public class DaoDB implements PlanDao {
 
