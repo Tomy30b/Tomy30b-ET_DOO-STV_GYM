@@ -7,6 +7,7 @@ import com.stvgym.model.Plan;
 
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -23,7 +24,7 @@ import javafx.scene.text.Text;
 
 public class PlanView {
     
-
+    private planController = plancontroller;
     private TableView<Plan> tablaPlanes;
     private TableView<Cliente> tablaCliente;
 
@@ -57,7 +58,7 @@ private TextField txtCorreo;
     private int idClienteSeleccionado = -1;
 
     public PlanView(){
-
+        plancontroller = new planController();
 
     }
     public Scene crearEscena(){
@@ -198,19 +199,58 @@ private TextField txtCorreo;
 
     }
     private void accionActualizar(){
+        if (idPlanSeleccionado == -1) {
+            lblEstado.setText("Selecciona primero una suscripcion en la tabla");
+            return ;
+        }
+        try {
+            Cliente cliente = construirClienteDesdeFormulario();
+            cliente.setId(idClienteSeleccionado);
+            
+            Plan plan = construirPlanDesdeFormulario();
+            plan.setId(idPlanSeleccionado);
+            plan.setId(idClienteSeleccionado);
+
+            plancontroller.actualizarSuscripcion(cliente, plan);
+            cargarDatosEnTablas();
+            lblEstado.setText("Listo para actualizar");
+        } catch (Exception e) {
+            lblEstado.setText("Error al actualizar: " + e.getMessage());
+        }
 
 
     }
     private void accionEliminar(){
+        if (idPlanSeleccionado == -1) {
+            lblEstado.setText("Selecciona primero una suscripcion en la tabla");
+            return ;
+        }
+        plancontroller.eliminarPlan(idPlanSeleccionado);
+        cargarDatosEnTablas();
+        lblEstado.setText("listo para eliminar");
 
 
     }
     private void accionMostrarBoleta(){
-
+        Plan seleccionado = tablaPlanes.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            lblEstado.setText("Selecciona una suscripcion para ver su boleta");
+            return;
+            
+        }
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Boleta STVgym");
+        alert.setHeaderText("Detalle suscripcion - " + seleccionado.getCodigo());
+        alert.setContentText(seleccionado.BoletaDelGym() + "\nTotal a pagar: $" + seleccionado.calcularCostofinal());
+        alert.showAndWait();
 
     }
     private void construirClienteDesdeFormulario(){
+        if (txtRut.getText().isBlank() || txtNombre.getText().isBlank() || txtMeses.getText().isBlank()) {
+            throw new IllegalArgumentException("Completa el codigo, precio y meses del plan");
 
+        }
+        
 
     }
     private void construirPlanDesdeFormulario(){
