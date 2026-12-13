@@ -296,20 +296,34 @@ private TextField txtCorreo;
             if (c.getId() == idCliente) {
                 tablaCliente.getSelectionModel().select(c);
                 txtRut.setText(c.getRut());
-
+                txtNombre.setText(c.getNombre());
+                txtTelefono.setText(c.getTelefono());
+                txtCorreo.setText(c.getCorreo());
+                break;
             }
         }
-
-
     }
+
     private void actualizarVisibilidadTipo(){
-
-
+        boolean esEstandar = "ESTANDAR".equalsIgnoreCase(cmbTipo.getValue());
+        panelEstandar.setVisible(esEstandar);
+        panelEstandar.setManaged(esEstandar);
+        panelPremium.setVisible(!esEstandar);
+        panelPremium.setManaged(!esEstandar);
     }
+
     private void accionGuardar(){
+        try {
+            Cliente cliente = construirClienteDesdeFormulario();
+            Plan plan = construirPlanDesdeFormulario();
 
+            lblEstado.setText("Listo para conectar con el controlador y guardar suscripcion (cliente, plan).");
+        } catch (NumberFormatException e) {lblEstado.setText("Error: Precios y Meses deben ser valores numericos. ");}
+        catch (IllegalArgumentException e) {lblEstado.setText(e.getMessage());
 
+        }
     }
+
     private void accionActualizar(){
         if (idPlanSeleccionado == -1) {
             lblEstado.setText("Selecciona primero una suscripcion en la tabla");
