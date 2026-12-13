@@ -48,7 +48,8 @@ public class PlanEstandar extends Plan  {
     @Override
     public String BoletaDelGym() {
         
-        return super.BoletaDelGym() + "Zumba: "+ this.accesoZumba + "| Tinaja: " + this.accesoTinaja;
+        return super.BoletaDelGym() + "Zumba: "+ (this.accesoZumba ? "Si (+$20000)" : "No" )+ "| Tinaja: " + (this.accesoTinaja ? "Si (+$15000)" : "No")+
+        "TOTAL A PAGAR: " + calcularCostofinal();
         
     }
     

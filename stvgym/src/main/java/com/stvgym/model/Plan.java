@@ -81,7 +81,7 @@ public abstract class Plan implements BoletaGym {
 
     @Override
     public String BoletaDelGym() {
-        return "Codigo: " + codigo +  "Precio: " + precio + "Meses pagados: " + meses;
+        return "Codigo: " + codigo + " Tipo de plan: " + getTipo() +"Precio Base mensual: " + precio + "Meses pagados: " + meses + "Estado de pago: " + estado;
     }
     public abstract String getTipo();
 
