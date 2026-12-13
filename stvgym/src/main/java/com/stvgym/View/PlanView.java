@@ -395,9 +395,9 @@ private TextField txtCorreo;
 
         Plan plan;
         if ("ESTANDAR".equals(cmbTipo.getValue())) {
-            plan = new PlanEstandar(codigo, precio, estado, 0, chkAccesoZumba.isSelected(), chkAccesoTinaja.isSelected());
+            plan = new PlanEstandar(precio, meses, estado, 0, codigo, chkAccesoZumba.isSelected(), chkAccesoTinaja.isSelected());
         } else {
-            plan = new PlanPremium(codigo, precio, estado, 0, chkHayEntrenador.isSelected(), chkAccesoChancha.isSelected());
+            plan = new PlanPremium(precio, meses, estado, 0, codigo, chkHayEntrenador.isSelected(), chkAccesoChancha.isSelected());
         }
         plan.setMeses(meses);
         return plan;
