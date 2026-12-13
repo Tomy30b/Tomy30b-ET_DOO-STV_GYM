@@ -94,4 +94,10 @@ public class planController {
             return false;
         }
 }
+
+// parte del cliente ------------------------------------------------------------------
+
+    public ArrayList<cliente> obtenerTodos(){
+        return 
+    }
 }
