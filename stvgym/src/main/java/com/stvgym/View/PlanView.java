@@ -2,6 +2,7 @@ package com.stvgym.View;
 
 
 
+import com.stvgym.controller.planController;
 import com.stvgym.model.Cliente;
 import com.stvgym.model.Plan;
 import com.stvgym.model.PlanEstandar;
@@ -16,8 +17,10 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -185,12 +188,111 @@ private TextField txtCorreo;
     }
 
     private VBox crearPanelTablas(){
+        Label lblPlanes = new Label("Suscripciones Registradas (PLANES)");
+        lblPlanes.setStyle("-fx-font-size: 15px; -fx-font-weight; bold;");
 
+        tablaPlanes = new TableView<>();
 
+        TableColumn<Plan, Integer> colIdPlan = new TableColumn<>("ID");
+        colIdPlan.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colIdPlan.setPrefWidth(45);
+
+        TableColumn<Plan, String> colCodigo = new TableColumn<>("Codigo");
+        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+        colCodigo.setPrefWidth(85);
+
+        TableColumn<Plan, String> colTipo = new TableColumn<>("Tipo");
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        colTipo.setPrefWidth(95);
+
+        TableColumn<Plan, Integer> colPrecio = new TableColumn<>("Precio ($)");
+        colPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
+        colPrecio.setPrefWidth(85);
+
+        TableColumn<Plan, Integer> colMeses = new TableColumn<>("Meses");
+        colMeses.setCellValueFactory(new PropertyValueFactory<>("meses"));
+        colMeses.setPrefWidth(60);
+
+        TableColumn<Plan, String> colEstado = new TableColumn<>("Estado");
+        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+        colEstado.setPrefWidth(90);
+
+        TableColumn<Plan, Integer> colClienteFk = new TableColumn<>("ID Cliente");
+        colClienteFk.setCellValueFactory(new PropertyValueFactory<>("idCliente"));
+        colClienteFk.setPrefWidth(75);
+
+        TableColumn<Plan, Integer> colTotal = new TableColumn<>("Total ($)");
+        colTotal.setCellValueFactory(new PropertyValueFactory<>("costoFinal"));
+        colTotal.setPrefWidth(90);
+
+        tablaPlanes.getColumns().addAll(
+            colIdPlan, colCodigo, colTipo, colPrecio, colMeses, colEstado, colClienteFk, colTotal
+        );
+
+        Label lblClientes = new Label("Clientes asociados (CLIENTES)");
+        lblClientes.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
+
+        tablaCliente = new TableView<>();
+        tablaCliente.setPrefHeight(220);
+
+        TableColumn<Cliente, Integer> colIdCli = new TableColumn<>("ID");
+        colIdCli.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colIdCli.setPrefWidth(45);
+
+        TableColumn<Cliente, String> colRut = new TableColumn<>("RUT");
+        colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
+        colRut.setPrefWidth(110);
+
+        TableColumn<Cliente, String> colNombre = new TableColumn<>("Nombre");
+        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        colNombre.setPrefWidth(130);
+
+        TableColumn<Cliente, String> colTelefono = new TableColumn<>("Telefono");
+        colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
+        colTelefono.setPrefWidth(120);
+
+        TableColumn<Cliente, String> colCorreo = new TableColumn<>("Correo Electronico");
+        colCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
+        colCorreo.setPrefWidth(200);
+
+        tablaCliente.getColumns().addAll(colIdCli, colRut, colNombre, colTelefono, colCorreo);
+
+        tablaPlanes.getSelectionModel().selectedItemProperty().addListener((obs, anterior, selecionado) -> {
+            if (selecionado != null) {
+                idPlanSeleccionado = selecionado.getId();
+                idClienteSeleccionado = selecionado.getIdCliente();
+
+                cmbTipo.setValue(selecionado.getTipo());
+                actualizarVisibilidadTipo();
+
+                txtCodigo.setText(selecionado.getCodigo());
+                txtPrecio.setText(String.valueOf(selecionado.getPrecio()));
+                txtMeses.setText(String.valueOf(selecionado.getMeses()));
+                cmbEstado.setValue(selecionado.getEstado());
+
+                if (selecionado instanceof PlanEstandar estandar){
+                    chkAccesoZumba.setSelected(estandar.getaccesoZumba());
+                    chkAccesoTinaja.setSelected(estandar.getAccesoTinaja());
+                    chkHayEntrenador.setSelected(false);
+                    chkAccesoChancha.setSelected(false);
+                }
+                else if (selecionado instanceof PlanPremium premium){
+                    chkHayEntrenador.setSelected(premium.getHayentrenador());
+                    chkAccesoChancha.setSelected(premium.getAccesocancha());
+                    chkAccesoTinaja.setSelected(false);
+                    chkAccesoZumba.setSelected(false);   
+                }
+
+                seleccionarClienteEnTabla(selecionado.getIdCliente());
+                lblEstado.setText("Editando suscripcion ID #" + idClienteSeleccionado);
+            }
+        });
+        VBox.setVgrow(tablaPlanes, Priority.ALWAYS);
+        return new VBox(10, lblPlanes, tablaPlanes, lblClientes, tablaCliente);
     }
 
-    private void seleccionarClienteEnTabla(){
-        for (Cliente c : TablaClientes.getItems()) {
+    private void seleccionarClienteEnTabla(int idCliente){
+        for (Cliente c : tablaCliente.getItems()) {
             if (c.getId() == idCliente) {
                 tablaCliente.getSelectionModel().select(c);
                 txtRut.setText(c.getRut());
