@@ -6,6 +6,9 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 
 import com.stvgym.database.ConexionDB;
+import com.stvgym.model.Plan;
+import com.stvgym.model.PlanEstandar;
+import com.stvgym.model.PlanPremium;
 
 public class DaoDB implements PlanDao {
 
@@ -26,10 +29,12 @@ public class DaoDB implements PlanDao {
                     if ("ESTANDAR".equalsIgnoreCase(tipo)){
                         String accesoZumba = rs.getString("ACCESO_ZUMBA");
                         String accesoTinaja = rs.getString("ACCESO_TINAJA");
+                        lista.add(new PlanEstandar(id, tipo, precio, estado, id_cliente, codigo, false, false));
                     }
                     else if ("PREMIUM".equalsIgnoreCase(tipo)){
                         String hayEntrenador = rs.getString("HAY_ENTRENADOR"); 
                         String accesoCancha = rs.getString("ACCESO_CANCHA");
+                        lista.add(new PlanPremium(id, tipo, precio, estado, id_cliente, codigo, false, false));
                     }
                 }
             } catch (Exception e) {System.out.println("Error al listar los planes" + e.getMessage());}
@@ -42,19 +47,19 @@ public class DaoDB implements PlanDao {
         try(Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);){
                 ps.setString(1, plan.getTipo());
-                ps.setString(2, plan.getPrecio());
+                ps.setInt(2, plan.getPrecio());
                 ps.setString(3, plan.getEstado());
-                ps.setString(4, plan.getIdCliente());
+                ps.setInt(4, plan.getIdCliente());
                 ps.setString(5, plan.getCodigo());
                 if (plan instanceof PlanEstandar estandar){
                     ps.setString(5, estandar.getAccesoTinaja() ? "S" : "N");
-                    ps.setString(6, estandar.getAccesoZumba() ? "S" : "N");
+                    ps.setString(6, estandar.getaccesoZumba() ? "S" : "N");
                     ps.setNull(7, java.sql.Types.INTEGER);
                     ps.setNull(8, java.sql.Types.INTEGER);
                 }
                 else if (plan instanceof PlanPremium premium){
-                    ps.setString(7, premium.getHayEntrenador() ? "S" : "N");
-                    ps.setString(8, premium.getAccesoCancha() ? "S" : "N");
+                    ps.setString(7, premium.getHayentrenador() ? "S" : "N");
+                    ps.setString(8, premium.getAccesocancha() ? "S" : "N");
                     ps.setNull(5, java.sql.Types.INTEGER);
                     ps.setNull(6, java.sql.Types.INTEGER);
                 }
@@ -69,19 +74,19 @@ public class DaoDB implements PlanDao {
         try(Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);){
                 ps.setString(1, plan.getTipo());
-                ps.setString(2, plan.getPrecio());
+                ps.setInt(2, plan.getPrecio());
                 ps.setString(3, plan.getEstado());
-                ps.setString(4, plan.getIdCliente());
+                ps.setInt(4, plan.getIdCliente());
                 ps.setString(5, plan.getCodigo());
                 if (plan instanceof PlanEstandar estandar){
                     ps.setString(5, estandar.getAccesoTinaja() ? "S" : "N");
-                    ps.setString(6, estandar.getAccesoZumba() ? "S" : "N");
+                    ps.setString(6, estandar.getaccesoZumba() ? "S" : "N");
                     ps.setNull(7, java.sql.Types.INTEGER);
                     ps.setNull(8, java.sql.Types.INTEGER);
                 }
                 else if (plan instanceof PlanPremium premium){
-                    ps.setString(7, premium.getHayEntrenador() ? "S" : "N");
-                    ps.setString(8, premium.getAccesoCancha() ? "S" : "N");
+                    ps.setString(7, premium.getHayentrenador() ? "S" : "N");
+                    ps.setString(8, premium.getAccesocancha() ? "S" : "N");
                     ps.setNull(5, java.sql.Types.INTEGER);
                     ps.setNull(6, java.sql.Types.INTEGER);
                 }

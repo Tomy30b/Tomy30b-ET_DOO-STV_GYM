@@ -2,6 +2,7 @@ package com.stvgym.model;
 
 public abstract class Plan implements BoletaGym {
     protected  int id;
+    protected String tipo;
     protected  int precio;
     protected String estado;
     protected int idCliente;
@@ -9,15 +10,17 @@ public abstract class Plan implements BoletaGym {
     protected String codigo;
 
 
-    public Plan(int id,int precio,String estado,int idCliente,String codigo){
+    public Plan(int id, String tipo ,int precio,String estado,int idCliente,String codigo){
 
         this.id = id;
+        this.tipo = tipo;
         this.precio = precio;
         this.estado = estado;
         this.idCliente = idCliente;
         this.codigo = codigo;
     }
-    public Plan(int precio,String estado,int idCliente,String codigo){
+    public Plan(String tipo, int precio,String estado,int idCliente,String codigo){
+        this.tipo = tipo;
         this.precio = precio;
         this.estado = estado;
         this.idCliente = idCliente;
@@ -31,6 +34,13 @@ public abstract class Plan implements BoletaGym {
     public void setId(int id){
 
         this.id = id;
+    }
+    public String getTipo(){
+        return tipo;
+    }
+    public void setTipo(String tipo){
+        
+        this.tipo = tipo;
     }
     public String getCodigo(){
 
