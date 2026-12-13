@@ -2,11 +2,14 @@ package com.stvgym.View;
 
 
 
+import java.sql.SQLException;
+
 import com.stvgym.model.Cliente;
 import com.stvgym.model.Plan;
 import com.stvgym.model.PlanEstandar;
 import com.stvgym.model.PlanPremium;
 
+import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.CheckBox;
@@ -262,6 +265,15 @@ public class PlanView {
 
     }
     private void cargarDatosEnTablas(){
+        try {
+            tablaPlanes.setItems(FXCollections.observableArrayList(controller.listarPlanes()));
+            tablaCliente.setItems(FXCollections.obserbableArrayList(controller.listarPlanes()));
+        } catch (SQLException e) {
+
+            lblEstado.setText("Error al cargar las tablas en oracle" + e.getMessage());
+            
+        }
+        
 
 
     }
