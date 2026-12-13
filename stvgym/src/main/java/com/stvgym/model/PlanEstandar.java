@@ -35,8 +35,9 @@ public class PlanEstandar extends Plan  {
 
         this.accesoTinaja = accesoTinaja;
     }
-    public String getTipo(){
-
+    @Override
+    public String getTipo() {
+        
         return "ESTANDAR";
     }
     @Override
