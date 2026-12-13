@@ -79,6 +79,12 @@ public abstract class Plan implements BoletaGym {
     public String BoletaDelGym() {
         return "Codigo: " + codigo +  "Precio: " + precio + "Meses pagados: " + meses;
     }
+    public abstract String getTipo();
+
+    public int getCostoFinal(){
+
+        return calcularCostofinal();
+    }
 
 
 
