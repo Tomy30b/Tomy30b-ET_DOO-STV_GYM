@@ -205,11 +205,35 @@ public class PlanView {
 
     
 
-    private void seleccionarClienteEnTabla(){
+    private void seleccionarClienteEnTabla(int idCliente){
+
+        for (Cliente c : tablaCliente.getItems()){
+            if(c.getId() == idCliente){
+
+                tablaCliente.getSelectionModel().select(c);
+                txtRutCliente.setText(c.getRut());
+                txtNombreCliente.setText(c.getNombre());
+                txtTelefonoCliente.setText(c.getTelefono());
+                txtCorreoCliente.setText(c.getCorreo());
+                break;
+
+
+            }
+
+
+        }
 
 
     }
     private void actualizarVisibilidadTipo(){
+
+        boolean esEstandar = "ESTANDAR".equals(cmbTipo.getValue());
+
+        panelEstandar.setVisible(esEstandar);
+        panelEstandar.setManaged(esEstandar);
+        panelPremium.setVisible(!esEstandar);
+        panelPremium.setManaged(!esEstandar);
+        
 
 
     }
