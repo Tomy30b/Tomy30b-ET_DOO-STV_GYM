@@ -2,7 +2,6 @@ package com.stvgym.model;
 
 public abstract class Plan implements BoletaGym {
     protected  int id;
-    protected String tipo;
     protected  int precio;
     protected String estado;
     protected int idCliente;
