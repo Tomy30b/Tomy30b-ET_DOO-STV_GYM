@@ -35,9 +35,7 @@ public abstract class Plan implements BoletaGym {
 
         this.id = id;
     }
-    public String getTipo(){
-        return tipo;
-    }
+   
     public void setTipo(String tipo){
         
         this.tipo = tipo;
