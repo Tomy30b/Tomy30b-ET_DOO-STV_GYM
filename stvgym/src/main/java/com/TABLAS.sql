@@ -13,6 +13,7 @@ CREATE TABLE PLANES (
     ID_PLAN number generated always as identity primary key,
     TIPO varchar2(20) not null check (TIPO IN ('ESTANDAR', 'PREMIUM')),
     PRECIO number(8) not null check (PRECIO > 0),
+    MESES number(3) not null check(meses >= 1),
     ESTADO varchar2(20) not null check (ESTADO IN ('Pagado', 'Renovado', 'Por pagar')),
     ID_CLIENTE number not null references CLIENTE(ID_CLIENTE),
     CODIGO varchar2(15) not null unique,
@@ -31,11 +32,11 @@ insert into CLIENTE (RUT, NOMBRE, TELEFONO, CORREO_ELECTRONICO) values ('33.333.
 insert into CLIENTE (RUT, NOMBRE, TELEFONO, CORREO_ELECTRONICO) values ('44.444.444-4', 'Arturo Vidal', '+56944444444', 'king23@gmail.com');
 insert into CLIENTE (RUT, NOMBRE, TELEFONO, CORREO_ELECTRONICO) values ('55.555.555-5', 'Neymar Jr', '+56955555555', 'neymarsantos@gmail.com');
 
-insert into PLANES (TIPO, PRECIO, ESTADO, ID_CLIENTE, CODIGO, ACCESO_ZUMBA,ACCESO_TINAJA, HAY_ENTRENADOR, ACCESO_CANCHA) values ('ESTANDAR', 20000, 'Pagado', 1, 'PLAN-001', 'S', 'S', null, null);
-insert into PLANES (TIPO, PRECIO, ESTADO, ID_CLIENTE, CODIGO, ACCESO_ZUMBA,ACCESO_TINAJA, HAY_ENTRENADOR, ACCESO_CANCHA) values ('PREMIUM', 40000, 'Renovado', 2, 'PLAN-002', null, null, 'N', 'S');
-insert into PLANES (TIPO, PRECIO, ESTADO, ID_CLIENTE, CODIGO, ACCESO_ZUMBA,ACCESO_TINAJA, HAY_ENTRENADOR, ACCESO_CANCHA) values ('ESTANDAR', 20000, 'Pagado', 3, 'PLAN-003', 'N', 'S', null, null);
-insert into PLANES (TIPO, PRECIO, ESTADO, ID_CLIENTE, CODIGO, ACCESO_ZUMBA,ACCESO_TINAJA, HAY_ENTRENADOR, ACCESO_CANCHA) values ('ESTANDAR', 20000, 'Pagado', 4, 'PLAN-004', 'N','N', null, null);
-insert into PLANES (TIPO, PRECIO, ESTADO, ID_CLIENTE, CODIGO, ACCESO_ZUMBA,ACCESO_TINAJA, HAY_ENTRENADOR, ACCESO_CANCHA) values ('PREMIUM', 40000, 'Por pagar', 5, 'PLAN-005', null, null, 'S', 'N');
+insert into PLANES (TIPO, PRECIO,MESES, ESTADO, ID_CLIENTE, CODIGO, ACCESO_ZUMBA,ACCESO_TINAJA, HAY_ENTRENADOR, ACCESO_CANCHA) values ('ESTANDAR', 20000,3 ,'Pagado', 1, 'PLAN-001', 'S', 'S', null, null);
+insert into PLANES (TIPO, PRECIO,MESES, ESTADO, ID_CLIENTE, CODIGO, ACCESO_ZUMBA,ACCESO_TINAJA, HAY_ENTRENADOR, ACCESO_CANCHA) values ('PREMIUM', 40000,6 ,'Renovado', 2, 'PLAN-002', null, null, 'N', 'S');
+insert into PLANES (TIPO, PRECIO,MESES, ESTADO, ID_CLIENTE, CODIGO, ACCESO_ZUMBA,ACCESO_TINAJA, HAY_ENTRENADOR, ACCESO_CANCHA) values ('ESTANDAR', 20000,1 ,'Pagado', 3, 'PLAN-003', 'N', 'S', null, null);
+insert into PLANES (TIPO, PRECIO,MESES, ESTADO, ID_CLIENTE, CODIGO, ACCESO_ZUMBA,ACCESO_TINAJA, HAY_ENTRENADOR, ACCESO_CANCHA) values ('ESTANDAR', 20000,2 ,'Pagado', 4, 'PLAN-004', 'N','N', null, null);
+insert into PLANES (TIPO, PRECIO,MESES, ESTADO, ID_CLIENTE, CODIGO, ACCESO_ZUMBA,ACCESO_TINAJA, HAY_ENTRENADOR, ACCESO_CANCHA) values ('PREMIUM', 40000,5 ,'Por pagar', 5, 'PLAN-005', null, null, 'S', 'N');
 
 commit;
 

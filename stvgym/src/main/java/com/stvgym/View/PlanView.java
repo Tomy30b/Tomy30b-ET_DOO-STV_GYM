@@ -44,10 +44,7 @@ public class PlanView {
     private TextField txtMeses;
     private ComboBox<String> cmbEstado;
 
-    private TextField txtRutCliente;
-    private TextField txtNombreCliente;
-    private TextField txtCorreoCliente;
-    private TextField txtTelefonoCliente;
+ 
 
     private VBox panelEstandar;
     private CheckBox chkAccesoZumba;
@@ -115,12 +112,12 @@ private TextField txtCorreo;
         gridCliente.add(txtNombre, 1,1 );
         gridCliente.add(new Label("Telefono: "), 0,2);
         gridCliente.add(txtTelefono, 0 ,3 );
-        gridCliente.add(new Label("Correo: "),1 ,3);
+        gridCliente.add(new Label("Correo: "),1 ,2);
         gridCliente.add(txtCorreo, 1, 3);
 
         //datos plan
         Label lblSeccionPlan = new Label("Datos del plan");
-        lblSeccionPlan.setStyle("-fx-font-weeight: bold;");
+        lblSeccionPlan.setStyle("-fx-font-weight: bold;");
 
         cmbTipo = new ComboBox<>();
         cmbTipo.getItems().addAll("ESTANDAR", "PREMIUM");
@@ -178,12 +175,12 @@ private TextField txtCorreo;
         btnLimpiar.setOnAction(e -> limpiarFormulario());
         btnBoleta.setOnAction(e -> accionMostrarBoleta());
 
-        HBox filaBotones = new HBox(6, btnGuardar, btnActualizar, btnEliminar, btnEliminar, btnBoleta);
+        HBox filaBotones = new HBox(6, btnGuardar, btnActualizar, btnEliminar,btnLimpiar, btnBoleta);
 
         lblEstado = new Label("listo. ");
         lblEstado.setWrapText(true);
 
-        VBox panel = new VBox(8, lblTitulo, lblSeccionCliente, gridCliente, new Separator(), lblSeccionPlan, gridPlan, new Label("Estado del pago: "), cmbEstado, panelEstandar, panelPremium, filaBotones);
+        VBox panel = new VBox(8, lblTitulo, lblSeccionCliente, gridCliente, new Separator(), lblSeccionPlan, gridPlan, new Label("Estado del pago: "), cmbEstado, panelEstandar, panelPremium, filaBotones,lblEstado);
         panel.setPrefWidth(360);
         return panel;
 
@@ -191,7 +188,7 @@ private TextField txtCorreo;
 
     private VBox crearPanelTablas(){
         Label lblPlanes = new Label("Suscripciones Registradas (PLANES)");
-        lblPlanes.setStyle("-fx-font-size: 15px; -fx-font-weight; bold;");
+        lblPlanes.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
 
         tablaPlanes = new TableView<>();
 
@@ -286,7 +283,7 @@ private TextField txtCorreo;
                 }
 
                 seleccionarClienteEnTabla(selecionado.getIdCliente());
-                lblEstado.setText("Editando suscripcion ID #" + idClienteSeleccionado);
+                lblEstado.setText("Editando suscripcion ID #" + idPlanSeleccionado);
             }
         });
         VBox.setVgrow(tablaPlanes, Priority.ALWAYS);
@@ -318,11 +315,20 @@ private TextField txtCorreo;
         try {
             Cliente cliente = construirClienteDesdeFormulario();
             Plan plan = construirPlanDesdeFormulario();
+            controller.guardarSuscripcion(cliente,plan);
+            cargarDatosEnTablas();
+            limpiarFormulario();
+            lblEstado.setText("Guardados correctamente");
+
+        
 
             lblEstado.setText("Listo para conectar con el controlador y guardar suscripcion (cliente, plan).");
         } catch (NumberFormatException e) {lblEstado.setText("Error: Precios y Meses deben ser valores numericos. ");}
         catch (IllegalArgumentException e) {lblEstado.setText(e.getMessage());
 
+        }catch(SQLException e ){
+
+            lblEstado.setText("Error en el oracle" + e.getMessage());
         }
     }
 
@@ -337,14 +343,19 @@ private TextField txtCorreo;
             
             Plan plan = construirPlanDesdeFormulario();
             plan.setId(idPlanSeleccionado);
-            plan.setId(idClienteSeleccionado);
+            plan.setidCliente(idClienteSeleccionado);
+
 
             controller.actualizarSuscripcion(cliente, plan);
             cargarDatosEnTablas();
+            limpiarFormulario();
             lblEstado.setText("Listo para actualizar");
         } catch (Exception e) {
             lblEstado.setText("Error al actualizar: " + e.getMessage());
+        
         }
+        
+    
 
 
     }
@@ -353,9 +364,18 @@ private TextField txtCorreo;
             lblEstado.setText("Selecciona primero una suscripcion en la tabla");
             return ;
         }
-        controller.eliminarPlan(idPlanSeleccionado, idClienteSeleccionado);
-        cargarDatosEnTablas();
-        lblEstado.setText("listo para eliminar");
+        try {
+            controller.eliminarPlan(idPlanSeleccionado, idClienteSeleccionado);
+            cargarDatosEnTablas();
+            limpiarFormulario();
+            lblEstado.setText("listo para eliminar");
+        } catch (IllegalArgumentException e) {
+            lblEstado.setText(e.getMessage());
+        }catch (SQLException e){
+
+            lblEstado.setText("Error al eliminar"+ e.getMessage());
+        }
+        
 
 
     }

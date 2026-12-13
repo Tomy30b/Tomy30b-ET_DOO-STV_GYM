@@ -14,27 +14,28 @@ public class DaoDB implements PlanDao {
 
     @Override public ArrayList<Plan> obtenerTodos(){
         ArrayList<Plan> lista = new ArrayList<>();
-        String sql = "SELECT * FROM PLANES ORDER BY id=? ASC";
+        String sql = "SELECT * FROM PLANES ORDER BY ID_PLAN ASC";
         try(Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);
             ResultSet rs = ps.executeQuery()){
                 while(rs.next()){
-                    int id = rs.getInt("ID");
+                    int id = rs.getInt("ID_PLAN");
                     String tipo = rs.getString("TIPO");
                     int precio = rs.getInt("PRECIO");
+                    int meses = rs.getInt("MESES");
                     String estado = rs.getString("ESTADO");
                     int id_cliente = rs.getInt("ID_CLIENTE");
                     String codigo = rs.getString("CODIGO");
 
                     if ("ESTANDAR".equalsIgnoreCase(tipo)){
-                        String accesoZumba = rs.getString("ACCESO_ZUMBA");
-                        String accesoTinaja = rs.getString("ACCESO_TINAJA");
-                        lista.add(new PlanEstandar(id, precio, estado, id_cliente, codigo, false, false));
+                        boolean accesoZumba = "S".equalsIgnoreCase(rs.getString("ACCESO_ZUMBA"));
+                        boolean accesoTinaja = "S".equalsIgnoreCase(rs.getString("ACCESO_TINAJA"));
+                        lista.add(new PlanEstandar(id, precio,meses, estado, id_cliente, codigo, false, false));
                     }
                     else if ("PREMIUM".equalsIgnoreCase(tipo)){
-                        String hayEntrenador = rs.getString("HAY_ENTRENADOR"); 
-                        String accesoCancha = rs.getString("ACCESO_CANCHA");
-                        lista.add(new PlanPremium(id, precio, estado, id_cliente, codigo, false, false));
+                        boolean hayEntrenador = "S".equalsIgnoreCase(rs.getString("HAY_ENTRENADOR")); 
+                        boolean accesoCancha = "S".equalsIgnoreCase(rs.getString("ACCESO_CANCHA"));
+                        lista.add(new PlanPremium(id, precio,meses, estado, id_cliente, codigo, false, false));
                     }
                 }
             } catch (Exception e) {System.out.println("Error al listar los planes" + e.getMessage());}
@@ -43,11 +44,12 @@ public class DaoDB implements PlanDao {
 
     @Override 
     public void agregar(Plan plan){
-        String sql = "INSERT INTO PLANES (TIPO,PRECIO,ESTADO,ID_CLIENTE,CODIGO) VALUES (?,?,?,?,?)";
+        String sql = "INSERT INTO PLANES (TIPO,PRECIO,MESES,ESTADO,ID_CLIENTE,CODIGO) VALUES (?,?,?,?,?,?)";
         try(Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);){
                 ps.setString(1, plan.getTipo());
                 ps.setInt(2, plan.getPrecio());
+                ps.setInt(3,plan.getMeses());
                 ps.setString(3, plan.getEstado());
                 ps.setInt(4, plan.getIdCliente());
                 ps.setString(5, plan.getCodigo());
@@ -70,11 +72,12 @@ public class DaoDB implements PlanDao {
 
     @Override 
     public void actualizar(Plan plan){
-        String sql = "UPDATE PLANES SET TIPO=?, PRECIO=?, ESTADO=?, ID_CLIENTE=?, CODIGO=?, ACCESO_TINAJA=?, ACCESO_ZUMBA=?, HAY_ENTRENADOR=?, ACCESO_CANCHA=? WHERE ID=?";
+        String sql = "UPDATE PLANES SET TIPO=?, PRECIO=?,MESES=?, ESTADO=?, ID_CLIENTE=?, CODIGO=?, ACCESO_TINAJA=?, ACCESO_ZUMBA=?, HAY_ENTRENADOR=?, ACCESO_CANCHA=? WHERE ID=?";
         try(Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);){
                 ps.setString(1, plan.getTipo());
                 ps.setInt(2, plan.getPrecio());
+                ps.setInt(3, plan.getMeses());
                 ps.setString(3, plan.getEstado());
                 ps.setInt(4, plan.getIdCliente());
                 ps.setString(5, plan.getCodigo());
@@ -97,7 +100,7 @@ public class DaoDB implements PlanDao {
 
     @Override 
     public void eliminar(int id){
-        String sql = "DELETE FROM PLANES WHERE ID=?";
+        String sql = "DELETE FROM PLANES WHERE ID_PLAN=?";
         try(Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);){    
                 ps.setInt(1, id);
