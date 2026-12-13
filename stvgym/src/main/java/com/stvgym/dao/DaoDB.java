@@ -29,12 +29,12 @@ public class DaoDB implements PlanDao {
                     if ("ESTANDAR".equalsIgnoreCase(tipo)){
                         String accesoZumba = rs.getString("ACCESO_ZUMBA");
                         String accesoTinaja = rs.getString("ACCESO_TINAJA");
-                        lista.add(new PlanEstandar(id, tipo, precio, estado, id_cliente, codigo, false, false));
+                        lista.add(new PlanEstandar(id, precio, estado, id_cliente, codigo, false, false));
                     }
                     else if ("PREMIUM".equalsIgnoreCase(tipo)){
                         String hayEntrenador = rs.getString("HAY_ENTRENADOR"); 
                         String accesoCancha = rs.getString("ACCESO_CANCHA");
-                        lista.add(new PlanPremium(id, tipo, precio, estado, id_cliente, codigo, false, false));
+                        lista.add(new PlanPremium(id, precio, estado, id_cliente, codigo, false, false));
                     }
                 }
             } catch (Exception e) {System.out.println("Error al listar los planes" + e.getMessage());}
