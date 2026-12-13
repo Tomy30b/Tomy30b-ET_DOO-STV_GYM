@@ -30,12 +30,12 @@ public class DaoDB implements PlanDao {
                     if ("ESTANDAR".equalsIgnoreCase(tipo)){
                         boolean accesoZumba = "S".equalsIgnoreCase(rs.getString("ACCESO_ZUMBA"));
                         boolean accesoTinaja = "S".equalsIgnoreCase(rs.getString("ACCESO_TINAJA"));
-                        lista.add(new PlanEstandar(id, precio,meses, estado, id_cliente, codigo, false, false));
+                        lista.add(new PlanEstandar(id, precio,meses, estado, id_cliente, codigo, accesoZumba,accesoTinaja));
                     }
                     else if ("PREMIUM".equalsIgnoreCase(tipo)){
                         boolean hayEntrenador = "S".equalsIgnoreCase(rs.getString("HAY_ENTRENADOR")); 
                         boolean accesoCancha = "S".equalsIgnoreCase(rs.getString("ACCESO_CANCHA"));
-                        lista.add(new PlanPremium(id, precio,meses, estado, id_cliente, codigo, false, false));
+                        lista.add(new PlanPremium(id, precio,meses, estado, id_cliente, codigo,hayEntrenador ,accesoCancha ));
                     }
                 }
             } catch (Exception e) {System.out.println("Error al listar los planes" + e.getMessage());}
@@ -65,14 +65,14 @@ public class DaoDB implements PlanDao {
                     ps.setNull(7, java.sql.Types.INTEGER);
                     ps.setNull(8, java.sql.Types.INTEGER);
                 }
-                ps.setInt(11, plan.getId());
+                
                 ps.executeUpdate();
             } catch (Exception e) {System.out.println("Error al guardar el plan" + e.getMessage());}
     }
 
     @Override 
     public void actualizar(Plan plan){
-        String sql = "UPDATE PLANES SET TIPO=?, PRECIO=?,MESES=?, ESTADO=?, ID_CLIENTE=?, CODIGO=?, ACCESO_TINAJA=?, ACCESO_ZUMBA=?, HAY_ENTRENADOR=?, ACCESO_CANCHA=? WHERE ID=?";
+        String sql = "UPDATE PLANES SET TIPO=?, PRECIO=?,MESES=?, ESTADO=?, ID_CLIENTE=?, CODIGO=?, ACCESO_TINAJA=?, ACCESO_ZUMBA=?, HAY_ENTRENADOR=?, ACCESO_CANCHA=? WHERE ID_PLAN=?";
         try(Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);){
                 ps.setString(1, plan.getTipo());
