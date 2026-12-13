@@ -31,8 +31,9 @@ public  class PlanPremium extends Plan{
 
         this.accesoCancha = accesoCancha;
     }
-    public String getTipo(){
-
+    @Override
+    public String getTipo() {
+        
         return "PREMIUM";
     }
     @Override

@@ -35,9 +35,7 @@ public abstract class Plan implements BoletaGym {
 
         this.id = id;
     }
-    public String getTipo(){
-        return tipo;
-    }
+   
     public void setTipo(String tipo){
         
         this.tipo = tipo;
@@ -88,6 +86,12 @@ public abstract class Plan implements BoletaGym {
     @Override
     public String BoletaDelGym() {
         return "Codigo: " + codigo +  "Precio: " + precio + "Meses pagados: " + meses;
+    }
+    public abstract String getTipo();
+
+    public int getCostoFinal(){
+
+        return calcularCostofinal();
     }
 
 

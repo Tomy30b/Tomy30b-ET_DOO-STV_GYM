@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Optional;
 
 import com.stvgym.database.ConexionDB;
 import com.stvgym.model.Cliente;
@@ -77,4 +78,27 @@ public class DaoDBCliente implements ClienteDao {
                 return ps.executeUpdate() > 0;
             } 
     } 
+
+    @Override
+    public Optional<Cliente> buscarPorRut(String rut) throws SQLException {
+        ArrayList<Cliente> lista = new ArrayList<>();
+        String sql = "SELECT * FROM CLIENTE WHERE RUT=?";
+        try (Connection conn = ConexionDB.obtenerConexion();
+            PreparedStatement ps = conn.prepareStatement(sql)){
+                ps.setString(1, rut);
+                try(ResultSet rs = ps.executeQuery()){
+                    if (rs.next()){
+                        return Optional.of(new Cliente(
+                            rs.getInt("ID_CLIENTE"),
+                            rs.getString("RUT"),
+                            rs.getString("NOMBRE"),
+                            rs.getString("TELEFONO"),
+                            rs.getString("CORREO_ELECTRONICO")
+                        ));
+                    }
+                }
+            }
+        return Optional.empty();
+    }
+
 }
