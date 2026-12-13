@@ -63,7 +63,7 @@ public class PlanView {
         HBox raiz = new HBox(20,panelFormulario,panelTablas);
         raiz.setPadding(new Insets(20));
 
-        cargarDatosEnTable();
+        cargarDatosEnTabla();
 
         return new Scene(raiz,1120,650);
 
