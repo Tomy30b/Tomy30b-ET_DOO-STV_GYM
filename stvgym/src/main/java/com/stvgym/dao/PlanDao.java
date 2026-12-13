@@ -10,5 +10,4 @@ public interface PlanDao {
     void agregar(Plan plan);
     void actualizar(Plan plan);
     void eliminar(int id);
-    
 }

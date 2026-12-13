@@ -174,7 +174,7 @@ private TextField txtCorreo;
         
         btnGuardar.setOnAction(e -> accionGuardar());
         btnActualizar.setOnAction(e -> accionActualizar());
-        btnEliminar.setOnAction(e -> accionEliminar());
+        btnEliminar.setOnAction(e -> {try {accionEliminar();} catch (SQLException e1) {e1.printStackTrace();}});
         btnLimpiar.setOnAction(e -> limpiarFormulario());
         btnBoleta.setOnAction(e -> accionMostrarBoleta());
 
@@ -348,12 +348,12 @@ private TextField txtCorreo;
 
 
     }
-    private void accionEliminar(){
+    private void accionEliminar() throws SQLException {
         if (idPlanSeleccionado == -1) {
             lblEstado.setText("Selecciona primero una suscripcion en la tabla");
             return ;
         }
-        controller.eliminarPlan(idPlanSeleccionado);
+        controller.eliminarPlan(idPlanSeleccionado, idClienteSeleccionado);
         cargarDatosEnTablas();
         lblEstado.setText("listo para eliminar");
 
@@ -395,10 +395,9 @@ private TextField txtCorreo;
 
         Plan plan;
         if ("ESTANDAR".equals(cmbTipo.getValue())) {
-            plan = new PlanEstandar(precio, estado, 0, codigo, chkAccesoZumba.isSelected(), chkAccesoTinaja.isSelected());
-            
+            plan = new PlanEstandar(codigo, precio, estado, 0, chkAccesoZumba.isSelected(), chkAccesoTinaja.isSelected());
         } else {
-            plan = new PlanPremium(precio, estado, 0, codigo, chkHayEntrenador.isSelected(), chkAccesoChancha.isSelected()); 
+            plan = new PlanPremium(codigo, precio, estado, 0, chkHayEntrenador.isSelected(), chkAccesoChancha.isSelected());
         }
         plan.setMeses(meses);
         return plan;
