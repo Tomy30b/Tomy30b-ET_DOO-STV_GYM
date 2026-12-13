@@ -9,16 +9,18 @@ public abstract class Plan implements BoletaGym {
     protected String codigo;
 
 
-    public Plan(int id,int precio,String estado,int idCliente,String codigo){
+    public Plan(int id,int precio,int meses,String estado,int idCliente,String codigo){
 
         this.id = id;
         this.precio = precio;
+        this.meses = meses;
         this.estado = estado;
         this.idCliente = idCliente;
         this.codigo = codigo;
     }
-    public Plan(int precio,String estado,int idCliente,String codigo){
+    public Plan(int precio,int meses,String estado,int idCliente,String codigo){
         this.precio = precio;
+        this.meses = meses;
         this.estado = estado;
         this.idCliente = idCliente;
         this.codigo =  codigo;

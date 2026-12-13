@@ -6,16 +6,16 @@ public class PlanEstandar extends Plan  {
     private boolean accesoTinaja;
 
 
-    public PlanEstandar(int id ,int precio,String estado,int idCliente,String codigo,boolean accesoZumba,boolean accesoTinaja){
+    public PlanEstandar(int id ,int precio,int meses,String estado,int idCliente,String codigo,boolean accesoZumba,boolean accesoTinaja){
 
-        super(id, precio, estado, idCliente,codigo);
+        super(id, precio,meses, estado, idCliente,codigo);
         this.accesoZumba = accesoZumba;
         this.accesoTinaja = accesoTinaja;
 
     }
-    public PlanEstandar(int precio,String estado,int idCliente,String codigo,boolean accesoZumba,boolean accesoTinaja){
+    public PlanEstandar(int precio,int meses,String estado,int idCliente,String codigo,boolean accesoZumba,boolean accesoTinaja){
 
-        super( precio, estado, idCliente, codigo);
+        super( precio,meses, estado, idCliente, codigo);
         this.accesoZumba = accesoZumba;
         this.accesoTinaja = accesoTinaja;
     }
