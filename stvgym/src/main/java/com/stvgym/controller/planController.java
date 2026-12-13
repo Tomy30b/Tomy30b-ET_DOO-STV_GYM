@@ -2,10 +2,11 @@ package com.stvgym.controller;
 
 import java.util.ArrayList;
 
+import com.stvgym.dao.DaoDB;
 import com.stvgym.repository.planRepository;
 
 public class planController {
-    private planRepository planRepository;
+    private DaoDB daodb;
 
     public planController() {
         planRepository = new planRepository();
