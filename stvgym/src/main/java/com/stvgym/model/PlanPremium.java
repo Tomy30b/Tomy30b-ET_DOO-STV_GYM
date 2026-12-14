@@ -44,7 +44,10 @@ public  class PlanPremium extends Plan{
     @Override
     public String BoletaDelGym() {
         
-        return super.BoletaDelGym() + "Entrenador: " + this.hayEntrenador + "| Cancha " + this.accesoCancha ;
+        return super.BoletaDelGym() + 
+        "Entrenador: " + (this.hayEntrenador ? "Si (+$40000)" : "No") + "\n"
+        + "| Cancha " + (this.accesoCancha ? "Si (+$15000)" : "No")+ "\n"
+        +"TOTAL A PAGAR: " + calcularCostofinal() ;
     }
     
     

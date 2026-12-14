@@ -15,18 +15,18 @@ public class DaoDBCliente implements ClienteDao {
 
     @Override public ArrayList<Cliente> obtenerTodos(){
         ArrayList<Cliente> lista = new ArrayList<>();
-        String sql = "SELECT * FROM CLIENTE ORDER BY ID_CLIENTE=? ASC";
+        String sql = "SELECT * FROM CLIENTE ORDER BY ID_CLIENTE ASC";
         try(Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);
             ResultSet rs = ps.executeQuery()){
                 while(rs.next()){
                     int id_cliente = rs.getInt("ID_CLIENTE");   
-                    String nombre = rs.getString("NOMBRE");
                     String rut = rs.getString("RUT");
+                    String nombre = rs.getString("NOMBRE");
                     String telefono = rs.getString("TELEFONO");
                     String correo = rs.getString("CORREO_ELECTRONICO");
 
-                    lista.add(new Cliente(id_cliente, nombre, rut, telefono, correo));
+                    lista.add(new Cliente(id_cliente, rut, nombre, telefono, correo));
                 }
             } catch (Exception e) {System.out.println("Error al listar los clientes" + e.getMessage());}
             return lista;
@@ -34,11 +34,11 @@ public class DaoDBCliente implements ClienteDao {
 
     @Override 
     public boolean actualizar(Cliente cliente) throws SQLException {
-        String sql = "UPDATE CLIENTE SET NOMBRE=?, RUT=?, TELEFONO=?, CORREO_ELECTRONICO=? WHERE ID_CLIENTE=?";
+        String sql = "UPDATE CLIENTE SET RUT=?,NOMBRE=?, TELEFONO=?, CORREO_ELECTRONICO=? WHERE ID_CLIENTE=?";
         try(Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql)){
-                ps.setString(1, cliente.getNombre());
-                ps.setString(2, cliente.getRut());
+                ps.setString(1, cliente.getRut());
+                ps.setString(2, cliente.getNombre());
                 ps.setString(3, cliente.getTelefono());
                 ps.setString(4, cliente.getCorreo());
 
@@ -49,11 +49,11 @@ public class DaoDBCliente implements ClienteDao {
 
     @Override 
     public int agregar(Cliente cliente) throws SQLException {
-        String sql = "INSERT INTO CLIENTE (NOMBRE, RUT, TELEFONO, CORREO_ELECTRONICO) VALUES (?,?,?,?)";
+        String sql = "INSERT INTO CLIENTE (RUT,NOMBRE, TELEFONO, CORREO_ELECTRONICO) VALUES (?,?,?,?)";
         try(Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql, new String[]{"ID_CLIENTE"})){
-                ps.setString(1, cliente.getNombre());
-                ps.setString(2, cliente.getRut());
+                ps.setString(1, cliente.getRut());
+                ps.setString(2, cliente.getNombre());
                 ps.setString(3, cliente.getTelefono());
                 ps.setString(4, cliente.getCorreo());
                 ps.executeUpdate();
@@ -81,7 +81,7 @@ public class DaoDBCliente implements ClienteDao {
 
     @Override
     public Optional<Cliente> buscarPorRut(String rut) throws SQLException {
-        ArrayList<Cliente> lista = new ArrayList<>();
+        
         String sql = "SELECT * FROM CLIENTE WHERE RUT=?";
         try (Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql)){
