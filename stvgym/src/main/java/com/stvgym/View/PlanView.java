@@ -178,7 +178,7 @@ private TextField txtCorreo;
         btnLimpiar.setOnAction(e -> limpiarFormulario());
         btnBoleta.setOnAction(e -> accionMostrarBoleta());
 
-        HBox filaBotones = new HBox(6, btnGuardar, btnActualizar, btnEliminar, btnEliminar, btnBoleta);
+        HBox filaBotones = new HBox(6, btnGuardar, btnActualizar, btnEliminar, btnBoleta);
 
         lblEstado = new Label("listo. ");
         lblEstado.setWrapText(true);
