@@ -54,8 +54,8 @@ public class DaoDB implements PlanDao {
                 ps.setInt(5, plan.getIdCliente());
                 ps.setString(6, plan.getCodigo());
                 if (plan instanceof PlanEstandar estandar){
-                    ps.setString(7, estandar.getAccesoTinaja() ? "S" : "N");
-                    ps.setString(8, estandar.getaccesoZumba() ? "S" : "N");
+                    ps.setString(7, estandar.getaccesoZumba() ? "S" : "N");
+                    ps.setString(8, estandar.getAccesoTinaja() ? "S" : "N");
                     ps.setNull(9, java.sql.Types.INTEGER);
                     ps.setNull(10, java.sql.Types.INTEGER);
                 }

@@ -151,12 +151,12 @@ private TextField txtCorreo;
         gridPlan.add(txtMeses, 1 ,3);
 
         //subpanel estandar
-        chkAccesoZumba = new CheckBox("Accesoa Zumba (+$20.000)");
+        chkAccesoZumba = new CheckBox("Acceso a Zumba (+$20.000)");
         chkAccesoTinaja = new CheckBox("Acceso a Tinaja (+$15.000)");
         panelEstandar = new VBox(6, chkAccesoZumba, chkAccesoTinaja);
 
         //subpanel premium
-        chkHayEntrenador = new CheckBox("Incluye Entrendaor (+$40.000)");
+        chkHayEntrenador = new CheckBox("Incluye Entrenador (+$40.000)");
         chkAccesoChancha = new CheckBox("Acceso a Cancha (+$15.000)");
         panelPremium = new VBox(6, chkHayEntrenador, chkAccesoChancha);
 
@@ -322,7 +322,7 @@ private TextField txtCorreo;
 
         
 
-            lblEstado.setText("Listo para conectar con el controlador y guardar suscripcion (cliente, plan).");
+            
         } catch (NumberFormatException e) {lblEstado.setText("Error: Precios y Meses deben ser valores numericos. ");}
         catch (IllegalArgumentException e) {lblEstado.setText(e.getMessage());
 
@@ -386,10 +386,12 @@ private TextField txtCorreo;
             return;
             
         }
+        String datosCliente = "Cliente: " + txtNombre.getText() + " (" + txtRut.getText() + ")\n" +
+        "------------------\n";
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Boleta STVgym");
         alert.setHeaderText("Detalle suscripcion - " + seleccionado.getCodigo());
-        alert.setContentText(seleccionado.BoletaDelGym() + "\nTotal a pagar: $" + seleccionado.calcularCostofinal());
+        alert.setContentText(datosCliente + seleccionado.BoletaDelGym() );
         alert.showAndWait();
 
     }
